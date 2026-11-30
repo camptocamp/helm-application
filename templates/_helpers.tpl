@@ -24,11 +24,7 @@ The precedence is:
 {{- $serviceAccountName = "default" -}}
 {{- else if hasKey .root.Values.serviceAccounts $service.serviceAccountName -}}
 {{- $serviceAccountDefinition := get .root.Values.serviceAccounts $service.serviceAccountName -}}
-{{- if $serviceAccountDefinition.name -}}
 {{- $serviceAccountName = $serviceAccountDefinition.name -}}
-{{- else -}}
-{{- $serviceAccountName = include "common.fullname" ( dict "root" .root "service" $serviceAccountDefinition "serviceName" $service.serviceAccountName ) -}}
-{{- end -}}
 {{- else -}}
 {{- $serviceAccountName = $service.serviceAccountName -}}
 {{- end -}}

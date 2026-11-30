@@ -219,7 +219,7 @@ metadata:
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: example-application-extra-service-account
+  name: extra
   labels:
     helm.sh/chart: application
     app.kubernetes.io/version: "1.0"
@@ -1887,7 +1887,7 @@ spec:
     spec:
       imagePullSecrets:
         - name: example-app-dockerregistry-docker-registry
-      serviceAccountName: example-application-extra-service-account
+      serviceAccountName: extra
       securityContext:
         {}
       affinity:

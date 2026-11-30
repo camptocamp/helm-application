@@ -177,6 +177,7 @@ serviceAccounts:
       example-annotation: coucou
   extra:
     create: true
+    name: extra
     serviceName: extra-service-account
 
 tolerations:

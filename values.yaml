@@ -24,7 +24,6 @@ serviceAccounts: {}
 #   example:
 #     create: true
 #     # The name of the service account to use.
-#     # If not set and create is true, a name is generated using the fullname template
 #     name: example
 #     # nameOverride: example
 #     # fullnameOverride: example-service-account
