@@ -18,7 +18,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: deployment-all
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -39,7 +38,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: deployment-min
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -60,7 +58,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: example2
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -81,7 +78,6 @@ spec:
       app.kubernetes.io/name: with-name-override
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: example3
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -102,7 +98,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: example4
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -123,7 +118,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: example5
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -144,7 +138,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: internal
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -165,7 +158,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: nginx
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -186,7 +178,6 @@ spec:
       app.kubernetes.io/name: application
       app.kubernetes.io/instance: example
       app.kubernetes.io/component: statefulset-min
-
 ---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
@@ -223,7 +214,6 @@ metadata:
     app.kubernetes.io/component: myserviceaccount
   annotations:
     example-annotation: coucou
-
 ---
 # Source: application/templates/serviceaccount.yaml
 apiVersion: v1
@@ -237,7 +227,6 @@ metadata:
     app.kubernetes.io/name: application
     app.kubernetes.io/instance: example
     app.kubernetes.io/component: extra-service-account
-
 ---
 # Source: application/templates/serviceaccount.yaml
 apiVersion: v1
@@ -444,6 +433,91 @@ subjects:
     namespace: default
 
 ---
+# Source: application/templates/roles.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: my-role
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: my-role
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - "configmaps"
+    verbs:
+      - "get"
+      - "list"
+---
+# Source: application/templates/roles.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: other
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: other
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - "secrets"
+    verbs:
+      - "get"
+
+---
+# Source: application/templates/rolebindings.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: my-role
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: my-role
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: my-role
+subjects:
+  - kind: ServiceAccount
+    name: extra
+    namespace: default
+---
+# Source: application/templates/rolebindings.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: other
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: other
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: other
+subjects:
+  - kind: ServiceAccount
+    name: default
+    namespace: default
+
+---
 # Source: application/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -467,7 +541,6 @@ spec:
     app.kubernetes.io/name: application
     app.kubernetes.io/instance: example
     app.kubernetes.io/component: with-service-name
-
 ---
 # Source: application/templates/service.yaml
 apiVersion: v1
@@ -497,7 +570,6 @@ spec:
     app.kubernetes.io/name: application
     app.kubernetes.io/instance: example
     app.kubernetes.io/component: example2
-
 ---
 # Source: application/templates/service.yaml
 apiVersion: v1
@@ -522,7 +594,6 @@ spec:
     app.kubernetes.io/name: with-name-override
     app.kubernetes.io/instance: example
     app.kubernetes.io/component: example3
-
 ---
 # Source: application/templates/service.yaml
 apiVersion: v1
@@ -547,7 +618,6 @@ spec:
     app.kubernetes.io/name: application
     app.kubernetes.io/instance: example
     app.kubernetes.io/component: example4
-
 ---
 # Source: application/templates/service.yaml
 apiVersion: v1
@@ -654,8 +724,6 @@ spec:
           image: "camptocamp/image:latest"
           imagePullPolicy: IfNotPresent
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -725,8 +793,6 @@ spec:
           image: "camptocamp/image:latest"
           imagePullPolicy: IfNotPresent
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1006,7 +1072,6 @@ spec:
         - name: self-secret
           secret:
             secretName: example-app-secrets
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1173,7 +1238,6 @@ spec:
           emptyDir: {}
         - name: my-volume-2
           emptyDir: {}
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1332,7 +1396,6 @@ spec:
           emptyDir: {}
         - name: my-volume-2
           emptyDir: {}
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1411,8 +1474,6 @@ spec:
           image: "camptocamp/image:latest"
           imagePullPolicy: Always
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1491,8 +1552,6 @@ spec:
           image: "camptocamp/image:latest@sha256:80692750f8049ff14a8b61e77a758edd5d1f33a82b6792eac1f3d4b0d5ec351d"
           imagePullPolicy: IfNotPresent
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1589,8 +1648,6 @@ spec:
                   name: example-app-ext-secrets-app
                   key: "hostname"
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/deployment.yaml
 apiVersion: apps/v1
@@ -1803,9 +1860,6 @@ spec:
           image: "camptocamp/image:latest"
           imagePullPolicy: IfNotPresent
           terminationMessagePolicy: FallbackToLogsOnError
-
-
-
 ---
 # Source: application/templates/statefulset.yaml
 apiVersion: apps/v1
@@ -1957,8 +2011,6 @@ spec:
           image: "camptocamp/image:latest"
           imagePullPolicy: IfNotPresent
           terminationMessagePolicy: FallbackToLogsOnError
-
-
 ---
 # Source: application/templates/job.yaml
 apiVersion: batch/v1
@@ -2286,8 +2338,6 @@ spec:
     - secretKey: hostname
       remoteRef:
         key: hostname
-
-
 ---
 # Source: application/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
@@ -2409,8 +2459,6 @@ spec:
     - port: prometheus
       honorLabels: true
       interval: 10s
-
-
 ---
 # Source: application/templates/podmonitor.yaml
 apiVersion: monitoring.coreos.com/v1
@@ -2434,8 +2482,6 @@ spec:
     - port: prometheus
       honorLabels: true
       interval: 10s
-
-
 ---
 # Source: application/templates/podmonitor.yaml
 apiVersion: monitoring.coreos.com/v1

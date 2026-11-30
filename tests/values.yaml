@@ -39,6 +39,26 @@ clusterRoleBinding:
   clusterRoleName: k8s-executor
   serviceAccountName: job-runner
 
+roles:
+  my-role:
+    rules:
+      - apiGroups: ['']
+        resources: ['configmaps']
+        verbs: ['get', 'list']
+  other:
+    rules:
+      - apiGroups: ['']
+        resources: ['secrets']
+        verbs: ['get']
+
+roleBindings:
+  my-role:
+    roleName: my-role
+    serviceAccountName: extra
+  other:
+    roleName: other
+    serviceAccountName: default
+
 ingress:
   fullnameOverride: example-app-ingress
   annotations:

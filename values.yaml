@@ -87,3 +87,21 @@ persistentVolumeClaims: {}
 clusterRole: {}
 
 clusterRoleBinding: {}
+
+# Namespace-scoped roles, the key is used as the name.
+roles: {}
+#   my-role:
+#     # enabled: true
+#     rules:
+#       - apiGroups: ['']
+#         resources: ['pods']
+#         verbs: ['get', 'list']
+
+# Namespace-scoped role bindings, the key is used as the name.
+roleBindings: {}
+#   my-role:
+#     # enabled: true
+#     roleName: my-role
+#     # A serviceAccounts entry key, the value 'default', or an existing service account name
+#     serviceAccountName: my-service-account
+#     # namespace: my-namespace

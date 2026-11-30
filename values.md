@@ -320,6 +320,21 @@
   - <a id="properties/clusterRoleBinding/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
   - <a id="properties/clusterRoleBinding/properties/clusterRoleName"></a>**`clusterRoleName`** *(string)*
   - <a id="properties/clusterRoleBinding/properties/serviceAccountName"></a>**`serviceAccountName`** *(string)*
+- <a id="properties/roles"></a>**`roles`** *(object)*: The namespace-scoped Roles to create, the key is used as the name. Can contain additional properties.
+  - <a id="properties/roles/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
+    - <a id="properties/roles/additionalProperties/properties/enabled"></a>**`enabled`** *(boolean)*: Default: `true`.
+    - <a id="properties/roles/additionalProperties/properties/rules"></a>**`rules`** *(array)*: Kubernetes Role rules (PolicyRule objects).
+      - <a id="properties/roles/additionalProperties/properties/rules/items"></a>**Items** *(object)*
+    - <a id="properties/roles/additionalProperties/properties/labels"></a>**`labels`**: Refer to *[#/definitions/labels](#definitions/labels)*.
+    - <a id="properties/roles/additionalProperties/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
+- <a id="properties/roleBindings"></a>**`roleBindings`** *(object)*: The namespace-scoped RoleBindings to create, the key is used as the name. Can contain additional properties.
+  - <a id="properties/roleBindings/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
+    - <a id="properties/roleBindings/additionalProperties/properties/enabled"></a>**`enabled`** *(boolean)*: Default: `true`.
+    - <a id="properties/roleBindings/additionalProperties/properties/roleName"></a>**`roleName`** *(string, required)*: The name of the Role to bind, it can refer to a roles entry or an existing Role name.
+    - <a id="properties/roleBindings/additionalProperties/properties/serviceAccountName"></a>**`serviceAccountName`** *(string, required)*: The name of the service account to bind, it can refer to a serviceAccounts entry, the value 'default' or an existing service account name.
+    - <a id="properties/roleBindings/additionalProperties/properties/namespace"></a>**`namespace`** *(string)*: The namespace of the service account subject.
+    - <a id="properties/roleBindings/additionalProperties/properties/labels"></a>**`labels`**: Refer to *[#/definitions/labels](#definitions/labels)*.
+    - <a id="properties/roleBindings/additionalProperties/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
 ## Definitions
 
 - <a id="definitions/nameOverride"></a>**`nameOverride`** *(string)*: [helm-common] Override the name (can be in the service or values).

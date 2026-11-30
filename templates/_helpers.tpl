@@ -10,6 +10,24 @@ Create the name of the service account to use
 {{- end }}
 
 {{/*
+Resolve the actual name of a service account from a reference.
+The reference can be:
+1. a `serviceAccounts` entry key (the key is the name)
+2. the special value "default"
+3. a literal existing service account name
+When the reference is empty, the chart-level single `serviceAccount` is used.
+*/}}
+{{- define "application.resolveServiceAccountName" -}}
+{{- $root := .root -}}
+{{- $name := .name -}}
+{{- if $name -}}
+{{- $name -}}
+{{- else -}}
+{{- include "application.serviceAccountName" $root -}}
+{{- end -}}
+{{- end }}
+
+{{/*
 Resolve the name of the service account to use for a service.
 The precedence is:
 1. the service `serviceAccountName`, which is used as the service account name:
@@ -18,16 +36,11 @@ The precedence is:
 2. the chart-level single `serviceAccount`
 */}}
 {{- define "application.serviceAccountNameFor" -}}
-{{- $service := .service -}}
 {{- $serviceAccountName := "" -}}
-{{- if hasKey $service "serviceAccountName" -}}
-{{- $serviceAccountName = $service.serviceAccountName -}}
+{{- if hasKey .service "serviceAccountName" -}}
+{{- $serviceAccountName = .service.serviceAccountName -}}
 {{- end -}}
-{{- if $serviceAccountName -}}
-{{- $serviceAccountName -}}
-{{- else -}}
-{{- include "application.serviceAccountName" .root -}}
-{{- end -}}
+{{- include "application.resolveServiceAccountName" ( dict "root" .root "name" $serviceAccountName ) -}}
 {{- end }}
 
 {{- define "application.oneEnv" }}
