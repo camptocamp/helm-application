@@ -169,6 +169,16 @@ serviceAccount:
   annotations:
     example-annotation: coucou
 
+serviceAccounts:
+  job-runner:
+    create: true
+    name: job-runner
+    annotations:
+      example-annotation: coucou
+  extra:
+    create: true
+    serviceName: extra-service-account
+
 tolerations:
   - key: telaration-defined-in-global
     operator: Equal
@@ -622,6 +632,7 @@ services:
   # Deployment with all the possible options
   deployment-all:
     fullnameOverride: example-app
+    serviceAccountName: job-runner
     replicas: 3
     strategy:
       type: RollingUpdate
@@ -710,6 +721,7 @@ services:
   job-all:
     fullnameOverride: example-app
     type: Job
+    serviceAccountName: extra
     backoffLimit: 5
     completions: 10
     parallelism: 3

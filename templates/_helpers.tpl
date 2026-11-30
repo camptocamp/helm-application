@@ -9,6 +9,37 @@ Create the name of the service account to use
 {{- end }}
 {{- end }}
 
+{{/*
+Resolve the name of the service account to use for a service.
+The precedence is:
+1. the service `serviceAccountName`, which can refer to a `serviceAccounts` entry,
+   a literal existing service account name, or the special value "default"
+2. the chart-level single `serviceAccount`
+*/}}
+{{- define "application.serviceAccountNameFor" -}}
+{{- $service := .service -}}
+{{- $serviceAccountName := "" -}}
+{{- if hasKey $service "serviceAccountName" -}}
+{{- if eq $service.serviceAccountName "default" -}}
+{{- $serviceAccountName = "default" -}}
+{{- else if hasKey .root.Values.serviceAccounts $service.serviceAccountName -}}
+{{- $serviceAccountDefinition := get .root.Values.serviceAccounts $service.serviceAccountName -}}
+{{- if $serviceAccountDefinition.name -}}
+{{- $serviceAccountName = $serviceAccountDefinition.name -}}
+{{- else -}}
+{{- $serviceAccountName = include "common.fullname" ( dict "root" .root "service" $serviceAccountDefinition "serviceName" $service.serviceAccountName ) -}}
+{{- end -}}
+{{- else -}}
+{{- $serviceAccountName = $service.serviceAccountName -}}
+{{- end -}}
+{{- end -}}
+{{- if $serviceAccountName -}}
+{{- $serviceAccountName -}}
+{{- else -}}
+{{- include "application.serviceAccountName" .root -}}
+{{- end -}}
+{{- end }}
+
 {{- define "application.oneEnv" }}
 {{- if eq ( default "value" .value.type ) "value" }}
 - name: {{ .name | quote }}
@@ -56,7 +87,7 @@ imagePullSecrets:
 {{- end }}
 {{- end }}
 {{- end }}
-serviceAccountName: {{ include "application.serviceAccountName" ( .root ) }}
+serviceAccountName: {{ include "application.serviceAccountNameFor" ( dict "root" .root "service" .service ) }}
 securityContext: {{- toYaml .root.Values.podSecurityContext | nindent 2 }}
 {{- with .service.nodeSelector }}
 nodeSelector:

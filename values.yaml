@@ -6,12 +6,35 @@ global:
 
 image: {}
 
+# The default service account, applied to every service that does not set its
+# own `serviceAccountName`. It is the chart-wide fallback, in addition to the
+# named accounts defined in `serviceAccounts`.
 serviceAccount:
   # Specifies whether a service account should be created
   create: false
   # The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
   name: default
+
+# Additional named service accounts, in addition to the default `serviceAccount`.
+# A service can opt into one of these accounts by setting `serviceAccountName`
+# to the corresponding key. When a service does not set `serviceAccountName`,
+# it falls back to `serviceAccount`.
+serviceAccounts: {}
+#   example:
+#     create: true
+#     # The name of the service account to use.
+#     # If not set and create is true, a name is generated using the fullname template
+#     name: example
+#     # nameOverride: example
+#     # fullnameOverride: example-service-account
+#     # serviceName: my-service-account
+#     annotations: {}
+#     labels: {}
+# A service can reference one of these accounts with:
+# services:
+#   example:
+#     serviceAccountName: example
 
 podSecurityContext: {}
   # fsGroup: 2000
