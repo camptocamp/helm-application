@@ -34,9 +34,51 @@
       "description": "[helm-common] The prefix trunk length (release and chart name) (can be in the service, values or global)",
       "default": 40
     },
+    "serviceAccounts": {
+      "type": "object",
+      "description": "Additional named service accounts, in addition to the default serviceAccount, the key is used as the name, services can refer to them with serviceAccountName",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "create": {
+            "type": "boolean",
+            "description": "Create a service account",
+            "default": true
+          },
+          "nameOverride": {
+            "$ref": "#/definitions/nameOverride"
+          },
+          "fullnameOverride": {
+            "$ref": "#/definitions/fullnameOverride"
+          },
+          "releaseNameOverride": {
+            "$ref": "#/definitions/releaseNameOverride"
+          },
+          "serviceName": {
+            "$ref": "#/definitions/serviceName"
+          },
+          "releaseTrunc": {
+            "$ref": "#/definitions/releaseTrunc"
+          },
+          "nameTrunc": {
+            "$ref": "#/definitions/nameTrunc"
+          },
+          "prefixTrunc": {
+            "$ref": "#/definitions/prefixTrunc"
+          },
+          "labels": {
+            "$ref": "#/definitions/labels"
+          },
+          "annotations": {
+            "$ref": "#/definitions/annotations"
+          }
+        }
+      }
+    },
     "serviceAccount": {
       "type": "object",
-      "description": "Service account configuration",
+      "description": "The default service account, applied to every service that does not set its own serviceAccountName, in addition to the named accounts defined in serviceAccounts",
       "additionalProperties": false,
       "properties": {
         "create": {
@@ -573,6 +615,9 @@
     "serviceAccount": {
       "$ref": "#/definitions/serviceAccount"
     },
+    "serviceAccounts": {
+      "$ref": "#/definitions/serviceAccounts"
+    },
     "securityContext": {
       "$ref": "#/definitions/securityContext"
     },
@@ -966,6 +1011,10 @@
           },
           "workloadNameOverride": {
             "$ref": "#/definitions/workloadNameOverride"
+          },
+          "serviceAccountName": {
+            "type": "string",
+            "description": "The name of the service account to use, it can refer to a serviceAccounts entry, the value 'default' or an existing service account name"
           },
           "hostname": {
             "type": "string",

@@ -65,6 +65,7 @@
           - <a id="properties/ingress/properties/hostGroups/additionalProperties/properties/traefikHosts/items/properties/priority"></a>**`priority`** *(integer)*: Passed through unchanged to the Traefik ingress route definition.
           - <a id="properties/ingress/properties/hostGroups/additionalProperties/properties/traefikHosts/items/properties/syntax"></a>**`syntax`** *(string)*: Passed through unchanged to the Traefik ingress route definition.
 - <a id="properties/serviceAccount"></a>**`serviceAccount`**: Refer to *[#/definitions/serviceAccount](#definitions/serviceAccount)*.
+- <a id="properties/serviceAccounts"></a>**`serviceAccounts`**: Refer to *[#/definitions/serviceAccounts](#definitions/serviceAccounts)*.
 - <a id="properties/securityContext"></a>**`securityContext`**: Refer to *[#/definitions/securityContext](#definitions/securityContext)*.
 - <a id="properties/podSecurityContext"></a>**`podSecurityContext`**: Refer to *[#/definitions/podSecurityContext](#definitions/podSecurityContext)*.
 - <a id="properties/affinity"></a>**`affinity`**: Refer to *[#/definitions/affinity](#definitions/affinity)*.
@@ -165,6 +166,7 @@
     - <a id="properties/services/additionalProperties/properties/nameOverride"></a>**`nameOverride`**: Refer to *[#/definitions/nameOverride](#definitions/nameOverride)*.
     - <a id="properties/services/additionalProperties/properties/fullnameOverride"></a>**`fullnameOverride`**: Refer to *[#/definitions/fullnameOverride](#definitions/fullnameOverride)*.
     - <a id="properties/services/additionalProperties/properties/workloadNameOverride"></a>**`workloadNameOverride`**: Refer to *[#/definitions/workloadNameOverride](#definitions/workloadNameOverride)*.
+    - <a id="properties/services/additionalProperties/properties/serviceAccountName"></a>**`serviceAccountName`** *(string)*: The name of the service account to use, it can refer to a serviceAccounts entry, the value 'default' or an existing service account name.
     - <a id="properties/services/additionalProperties/properties/hostname"></a>**`hostname`** *(string)*: The hostname of the pods of the service, combined with the subdomain it creates a dedicated DNS entry, the subdomain then defaulting to the service name.
     - <a id="properties/services/additionalProperties/properties/subdomain"></a>**`subdomain`** *(string)*: The subdomain of the pods of the service, must be the name of a headless service of the namespace.
     - <a id="properties/services/additionalProperties/properties/hostAliases"></a>**`hostAliases`** *(array)*: Additional entries of the hosts file of the pods, passed through unchanged to Kubernetes.
@@ -327,7 +329,19 @@
 - <a id="definitions/releaseTrunc"></a>**`releaseTrunc`** *(integer)*: [helm-common] The release name trunk length (can be in the service, values or global). Default: `20`.
 - <a id="definitions/nameTrunc"></a>**`nameTrunc`** *(integer)*: [helm-common] The chart name trunk length (can be in the service, values or global). Default: `63`.
 - <a id="definitions/prefixTrunc"></a>**`prefixTrunc`** *(integer)*: [helm-common] The prefix trunk length (release and chart name) (can be in the service, values or global). Default: `40`.
-- <a id="definitions/serviceAccount"></a>**`serviceAccount`** *(object)*: Service account configuration. Cannot contain additional properties.
+- <a id="definitions/serviceAccounts"></a>**`serviceAccounts`** *(object)*: Additional named service accounts, in addition to the default serviceAccount, the key is used as the name, services can refer to them with serviceAccountName. Can contain additional properties.
+  - <a id="definitions/serviceAccounts/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/create"></a>**`create`** *(boolean)*: Create a service account. Default: `true`.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/nameOverride"></a>**`nameOverride`**: Refer to *[#/definitions/nameOverride](#definitions/nameOverride)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/fullnameOverride"></a>**`fullnameOverride`**: Refer to *[#/definitions/fullnameOverride](#definitions/fullnameOverride)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/releaseNameOverride"></a>**`releaseNameOverride`**: Refer to *[#/definitions/releaseNameOverride](#definitions/releaseNameOverride)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/serviceName"></a>**`serviceName`**: Refer to *[#/definitions/serviceName](#definitions/serviceName)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/releaseTrunc"></a>**`releaseTrunc`**: Refer to *[#/definitions/releaseTrunc](#definitions/releaseTrunc)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/nameTrunc"></a>**`nameTrunc`**: Refer to *[#/definitions/nameTrunc](#definitions/nameTrunc)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/prefixTrunc"></a>**`prefixTrunc`**: Refer to *[#/definitions/prefixTrunc](#definitions/prefixTrunc)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/labels"></a>**`labels`**: Refer to *[#/definitions/labels](#definitions/labels)*.
+    - <a id="definitions/serviceAccounts/additionalProperties/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
+- <a id="definitions/serviceAccount"></a>**`serviceAccount`** *(object)*: The default service account, applied to every service that does not set its own serviceAccountName, in addition to the named accounts defined in serviceAccounts. Cannot contain additional properties.
   - <a id="definitions/serviceAccount/properties/create"></a>**`create`** *(boolean)*: Create a service account.
   - <a id="definitions/serviceAccount/properties/name"></a>**`name`** *(string)*: Name of the service account.
   - <a id="definitions/serviceAccount/properties/nameOverride"></a>**`nameOverride`**: Refer to *[#/definitions/nameOverride](#definitions/nameOverride)*.

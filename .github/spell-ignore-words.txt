@@ -41,3 +41,6 @@ StatefulSet
 subdomain
 hostnames
 hostname
+serviceAccountName
+serviceAccounts
+serviceAccount

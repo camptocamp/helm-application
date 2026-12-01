@@ -225,6 +225,36 @@ metadata:
     example-annotation: coucou
 
 ---
+# Source: application/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: extra
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: extra-service-account
+
+---
+# Source: application/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: job-runner
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: job-runner
+  annotations:
+    example-annotation: coucou
+
+---
 # Source: application/templates/secret.yaml
 apiVersion: v1
 kind: Secret
@@ -578,7 +608,7 @@ spec:
     spec:
       imagePullSecrets:
         - name: example-app-dockerregistry-docker-registry
-      serviceAccountName: example-app-service-account-myserviceaccount
+      serviceAccountName: job-runner
       securityContext:
         {}
       affinity:
@@ -1888,7 +1918,7 @@ spec:
     spec:
       imagePullSecrets:
         - name: example-app-dockerregistry-docker-registry
-      serviceAccountName: example-app-service-account-myserviceaccount
+      serviceAccountName: extra
       securityContext:
         {}
       affinity:
