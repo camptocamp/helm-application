@@ -314,12 +314,11 @@
 - <a id="properties/clusterRoleBinding"></a>**`clusterRoleBinding`** *(object)*: Cannot contain additional properties.
   - <a id="properties/clusterRoleBinding/properties/name"></a>**`name`** *(string)*
   - <a id="properties/clusterRoleBinding/properties/enabled"></a>**`enabled`** *(boolean)*: Default: `false`.
-  - <a id="properties/clusterRoleBinding/properties/subjects"></a>**`subjects`** *(array)*: Kubernetes subjects for the ClusterRoleBinding.
-    - <a id="properties/clusterRoleBinding/properties/subjects/items"></a>**Items** *(object)*
   - <a id="properties/clusterRoleBinding/properties/labels"></a>**`labels`**: Refer to *[#/definitions/labels](#definitions/labels)*.
   - <a id="properties/clusterRoleBinding/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
   - <a id="properties/clusterRoleBinding/properties/clusterRoleName"></a>**`clusterRoleName`** *(string)*
-  - <a id="properties/clusterRoleBinding/properties/serviceAccountName"></a>**`serviceAccountName`** *(string)*
+  - <a id="properties/clusterRoleBinding/properties/serviceAccountName"></a>**`serviceAccountName`** *(string)*: The name of the service account to bind, it can refer to a serviceAccounts entry, the value 'default' or an existing service account name.
+  - <a id="properties/clusterRoleBinding/properties/namespace"></a>**`namespace`** *(string)*: The namespace of the service account subject.
 - <a id="properties/roles"></a>**`roles`** *(object)*: The namespace-scoped Roles to create, the key is used as the name. Can contain additional properties.
   - <a id="properties/roles/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
     - <a id="properties/roles/additionalProperties/properties/enabled"></a>**`enabled`** *(boolean)*: Default: `true`.
