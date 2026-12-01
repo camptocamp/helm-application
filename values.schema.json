@@ -36,20 +36,15 @@
     },
     "serviceAccounts": {
       "type": "object",
-      "description": "Additional named service accounts, in addition to the default serviceAccount, the key is used as the name suffix, services can refer to them with serviceAccountName",
+      "description": "Additional named service accounts, in addition to the default serviceAccount, the key is used as the name, services can refer to them with serviceAccountName",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name"],
         "properties": {
           "create": {
             "type": "boolean",
             "description": "Create a service account",
             "default": true
-          },
-          "name": {
-            "type": "string",
-            "description": "Name of the service account"
           },
           "nameOverride": {
             "$ref": "#/definitions/nameOverride"

@@ -329,10 +329,9 @@
 - <a id="definitions/releaseTrunc"></a>**`releaseTrunc`** *(integer)*: [helm-common] The release name trunk length (can be in the service, values or global). Default: `20`.
 - <a id="definitions/nameTrunc"></a>**`nameTrunc`** *(integer)*: [helm-common] The chart name trunk length (can be in the service, values or global). Default: `63`.
 - <a id="definitions/prefixTrunc"></a>**`prefixTrunc`** *(integer)*: [helm-common] The prefix trunk length (release and chart name) (can be in the service, values or global). Default: `40`.
-- <a id="definitions/serviceAccounts"></a>**`serviceAccounts`** *(object)*: Additional named service accounts, in addition to the default serviceAccount, the key is used as the name suffix, services can refer to them with serviceAccountName. Can contain additional properties.
+- <a id="definitions/serviceAccounts"></a>**`serviceAccounts`** *(object)*: Additional named service accounts, in addition to the default serviceAccount, the key is used as the name, services can refer to them with serviceAccountName. Can contain additional properties.
   - <a id="definitions/serviceAccounts/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
     - <a id="definitions/serviceAccounts/additionalProperties/properties/create"></a>**`create`** *(boolean)*: Create a service account. Default: `true`.
-    - <a id="definitions/serviceAccounts/additionalProperties/properties/name"></a>**`name`** *(string, required)*: Name of the service account.
     - <a id="definitions/serviceAccounts/additionalProperties/properties/nameOverride"></a>**`nameOverride`**: Refer to *[#/definitions/nameOverride](#definitions/nameOverride)*.
     - <a id="definitions/serviceAccounts/additionalProperties/properties/fullnameOverride"></a>**`fullnameOverride`**: Refer to *[#/definitions/fullnameOverride](#definitions/fullnameOverride)*.
     - <a id="definitions/serviceAccounts/additionalProperties/properties/releaseNameOverride"></a>**`releaseNameOverride`**: Refer to *[#/definitions/releaseNameOverride](#definitions/releaseNameOverride)*.

@@ -23,8 +23,6 @@ serviceAccount:
 serviceAccounts: {}
 #   example:
 #     create: true
-#     # The name of the service account to use.
-#     name: example
 #     # nameOverride: example
 #     # fullnameOverride: example-service-account
 #     # serviceName: my-service-account

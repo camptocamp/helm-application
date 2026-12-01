@@ -12,22 +12,16 @@ Create the name of the service account to use
 {{/*
 Resolve the name of the service account to use for a service.
 The precedence is:
-1. the service `serviceAccountName`, which can refer to a `serviceAccounts` entry,
-   a literal existing service account name, or the special value "default"
+1. the service `serviceAccountName`, which is used as the service account name:
+   a `serviceAccounts` entry key, a literal existing service account name, or
+   the special value "default"
 2. the chart-level single `serviceAccount`
 */}}
 {{- define "application.serviceAccountNameFor" -}}
 {{- $service := .service -}}
 {{- $serviceAccountName := "" -}}
 {{- if hasKey $service "serviceAccountName" -}}
-{{- if eq $service.serviceAccountName "default" -}}
-{{- $serviceAccountName = "default" -}}
-{{- else if hasKey .root.Values.serviceAccounts $service.serviceAccountName -}}
-{{- $serviceAccountDefinition := get .root.Values.serviceAccounts $service.serviceAccountName -}}
-{{- $serviceAccountName = $serviceAccountDefinition.name -}}
-{{- else -}}
 {{- $serviceAccountName = $service.serviceAccountName -}}
-{{- end -}}
 {{- end -}}
 {{- if $serviceAccountName -}}
 {{- $serviceAccountName -}}
