@@ -3,6 +3,19 @@ entries:
   application:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-02T17:17:52.743414673Z"
+    dependencies:
+    - name: common
+      repository: https://camptocamp.github.io/helm-common
+      version: 2.1.2
+    description: HELM chart that provide everything needed to create a multi pod application.
+    digest: 63c6d2d839dee876fcfe36f50301233f7b1516d298295c855df19b40f4bfc8f8
+    name: application
+    urls:
+    - https://github.com/camptocamp/helm-application/releases/download/2.25.0/application-2.25.0.tgz
+    version: 2.25.0
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-11-24T13:58:51.176855904Z"
     dependencies:
     - name: common
@@ -847,4 +860,4 @@ entries:
     urls:
     - https://github.com/camptocamp/helm-application/releases/download/0.1.0/custom-pod-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-24T13:58:51.177053656Z"
+generated: "2026-12-02T17:17:52.743601634Z"
