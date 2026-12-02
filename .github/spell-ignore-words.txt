@@ -33,6 +33,8 @@ IngressRoute
 ClusterRole
 PolicyRule
 ClusterRoleBinding
+RoleBinding
+RoleBindings
 PersistentVolumeClaim
 PersistentVolumeClaims
 claimName

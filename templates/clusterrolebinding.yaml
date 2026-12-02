@@ -12,7 +12,7 @@ roleRef:
   name: {{ .clusterRoleName | default (include "common.fullname" ( dict "root" $ "service" . ) ) }}
 subjects:
   - kind: ServiceAccount
-    name: {{ .serviceAccountName | default (include "application.serviceAccountName" $ ) }}
+    name: {{ include "application.resolveServiceAccountName" ( dict "root" $ "name" .serviceAccountName ) }}
     namespace: {{ .namespace | default $.Release.Namespace }}
 {{- end }}
 {{- end }}

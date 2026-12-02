@@ -1,0 +1,30 @@
+{{- $first := true }}
+{{- range $roleName, $roleDefinition := .Values.roles }}
+{{- if or ( not ( hasKey $roleDefinition "enabled" ) ) $roleDefinition.enabled }}
+{{- if not $first }}
+---
+{{- else }}
+{{- $first = false }}
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $roleName }}
+  {{- include "common.metadata" ( dict "root" $ "service" $roleDefinition "serviceName" $roleName ) | nindent 2 }}
+rules:
+{{- range $roleDefinition.rules }}
+  - apiGroups:
+    {{- range .apiGroups }}
+      - {{ . | quote }}
+    {{- end }}
+    resources:
+    {{- range .resources }}
+      - {{ . | quote }}
+    {{- end }}
+    verbs:
+    {{- range .verbs }}
+      - {{ . | quote }}
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

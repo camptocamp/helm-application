@@ -1,0 +1,23 @@
+{{- $first := true }}
+{{- range $roleBindingName, $roleBindingDefinition := .Values.roleBindings }}
+{{- if or ( not ( hasKey $roleBindingDefinition "enabled" ) ) $roleBindingDefinition.enabled }}
+{{- if not $first }}
+---
+{{- else }}
+{{- $first = false }}
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $roleBindingName }}
+  {{- include "common.metadata" ( dict "root" $ "service" $roleBindingDefinition "serviceName" $roleBindingName ) | nindent 2 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $roleBindingDefinition.roleName }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "application.resolveServiceAccountName" ( dict "root" $ "name" $roleBindingDefinition.serviceAccountName ) }}
+    namespace: {{ $roleBindingDefinition.namespace | default $.Release.Namespace }}
+{{- end }}
+{{- end }}
