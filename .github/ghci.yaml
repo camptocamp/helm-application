@@ -1,3 +1,6 @@
 # yaml-language-server: $schema=https://geoservices-int.camptocamp.com/github/schema.json
 
 profile: helm
+
+audit:
+  enabled: true
