@@ -292,6 +292,9 @@
       - <a id="properties/services/additionalProperties/properties/podMonitor/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
       - <a id="properties/services/additionalProperties/properties/podMonitor/properties/podMetricsEndpoints"></a>**`podMetricsEndpoints`** *(object)*: The endpoints of the Pod monitor by port. Can contain additional properties.
         - <a id="properties/services/additionalProperties/properties/podMonitor/properties/podMetricsEndpoints/additionalProperties"></a>**Additional properties** *(object)*: The endpoint of the Pod monitor.
+    - <a id="properties/services/additionalProperties/properties/networkPolicy"></a>**`networkPolicy`** *(object)*: The `NetworkPolicy` resource for the pods of this service. Note that a `NetworkPolicy` switches the selected pods to default deny for the declared directions: the platform namespace policy must already allow the generic traffic before defining these rules. A rule whose peers are all disabled services renders nothing, and a direction with no remaining rule is not declared in the policy. One policy is created for the service, holding the ingress and egress rules together, with the name of the service. Cannot contain additional properties.
+      - <a id="properties/services/additionalProperties/properties/networkPolicy/properties/ingress"></a>**`ingress`**: Refer to *[#/definitions/networkPolicyRules](#definitions/networkPolicyRules)*.
+      - <a id="properties/services/additionalProperties/properties/networkPolicy/properties/egress"></a>**`egress`**: Refer to *[#/definitions/networkPolicyRules](#definitions/networkPolicyRules)*.
 - <a id="properties/persistentVolumeClaims"></a>**`persistentVolumeClaims`** *(object)*: The PersistentVolumeClaims to create, the key is used as the name suffix, the volumes can refer to them with a claimName like self-pvc-<key>. Can contain additional properties.
   - <a id="properties/persistentVolumeClaims/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
     - <a id="properties/persistentVolumeClaims/additionalProperties/properties/enabled"></a>**`enabled`** *(boolean)*: Enable this PersistentVolumeClaim. Default: `true`.
@@ -336,6 +339,19 @@
     - <a id="properties/roleBindings/additionalProperties/properties/annotations"></a>**`annotations`**: Refer to *[#/definitions/annotations](#definitions/annotations)*.
 ## Definitions
 
+- <a id="definitions/networkPolicyRules"></a>**`networkPolicyRules`** *(object)*: The rules by arbitrary rule name, the name being usable to override a single rule from another values file. Can contain additional properties.
+  - <a id="definitions/networkPolicyRules/additionalProperties"></a>**Additional properties**: Refer to *[#/definitions/networkPolicyRule](#definitions/networkPolicyRule)*.
+- <a id="definitions/networkPolicyRule"></a>**`networkPolicyRule`** *(object)*: An allowed traffic rule, the peers are combined with the OR operator. Cannot contain additional properties.
+  - <a id="definitions/networkPolicyRule/properties/services"></a>**`services`** *(array)*: Names of the services of this release, rendered as `podSelector` peers matching their selector labels, disabled services are skipped.
+    - <a id="definitions/networkPolicyRule/properties/services/items"></a>**Items** *(string)*
+  - <a id="definitions/networkPolicyRule/properties/ipBlocks"></a>**`ipBlocks`** *(array)*: `CIDR` blocks, rendered as `ipBlock` peers.
+    - <a id="definitions/networkPolicyRule/properties/ipBlocks/items"></a>**Items** *(string)*
+  - <a id="definitions/networkPolicyRule/properties/podSelector"></a>**`podSelector`** *(object)*: Raw Kubernetes `podSelector`, passed through unchanged, it matches the pods in the namespace of the policy.
+  - <a id="definitions/networkPolicyRule/properties/namespaceSelector"></a>**`namespaceSelector`** *(object)*: Raw Kubernetes `namespaceSelector`, passed through unchanged, defined together with `podSelector` in the same rule it matches the pods of another namespace.
+  - <a id="definitions/networkPolicyRule/properties/ports"></a>**`ports`** *(array)*: The ports of this rule, when omitted all the ports and protocols of the peers are allowed.
+    - <a id="definitions/networkPolicyRule/properties/ports/items"></a>**Items** *(object)*: Cannot contain additional properties.
+      - <a id="definitions/networkPolicyRule/properties/ports/items/properties/port"></a>**`port`** *(integer, required)*: The port of the pods targeted by the rule direction, Kubernetes does not support named ports in a `NetworkPolicy` so use the container port.
+      - <a id="definitions/networkPolicyRule/properties/ports/items/properties/protocol"></a>**`protocol`** *(string)*: The protocol of the port. Must be one of: "TCP", "UDP", or "SCTP". Default: `"TCP"`.
 - <a id="definitions/nameOverride"></a>**`nameOverride`** *(string)*: [helm-common] Override the name (can be in the service or values).
 - <a id="definitions/fullnameOverride"></a>**`fullnameOverride`** *(string)*: [helm-common] Override the fullname (can be in the service or values).
 - <a id="definitions/workloadNameOverride"></a>**`workloadNameOverride`** *(string)*: Override only the name of the generated StatefulSet or Deployment, the service names and the labels stay derived from the fullname.

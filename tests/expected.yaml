@@ -1,4 +1,91 @@
 ---
+# Source: application/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: example-app-example1-with-service-name
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: application
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: with-service-name
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: application
+      app.kubernetes.io/instance: example
+      app.kubernetes.io/component: with-service-name
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/component: example3
+            app.kubernetes.io/instance: example
+            app.kubernetes.io/name: with-name-override
+  egress:
+    - ports:
+      - port: 6380
+      to:
+      - ipBlock:
+          cidr: 10.10.0.13/32
+      - ipBlock:
+          cidr: 10.10.3.4/32
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/component: example2
+            app.kubernetes.io/instance: example
+            app.kubernetes.io/name: application
+
+---
+# Source: application/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: example-app-example3
+  labels:
+    helm.sh/chart: application
+    app.kubernetes.io/version: "1.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: with-name-override
+    app.kubernetes.io/instance: example
+    app.kubernetes.io/component: example3
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: with-name-override
+      app.kubernetes.io/instance: example
+      app.kubernetes.io/component: example3
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+      - ipBlock:
+          cidr: 10.20.30.40/32
+      ports:
+      - port: 80
+        protocol: TCP
+  egress:
+    - ports:
+      - port: 443
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: traefik
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: traefik
+
+---
 # Source: application/templates/pdb.yaml
 apiVersion: policy/v1
 kind: PodDisruptionBudget

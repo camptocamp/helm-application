@@ -73,6 +73,30 @@ services: {}
 #     topologySpreadConstraints: []
 #
 #     tolerations: []
+#
+#     networkPolicy:
+#       # ingress / egress rules for the pods of this service, the key is an
+#       # arbitrary rule name (usable to override a single rule from another
+#       # values file), one NetworkPolicy for the service holding the two
+#       # directions, with the name of the service
+#       ingress:
+#         frontend:
+#           namespaceSelector:
+#             matchLabels:
+#               kubernetes.io/metadata.name: traefik
+#           ports:
+#             - port: 8080
+#       egress:
+#         example:
+#           services:
+#             - other-service
+#           ports:
+#             - port: 8080
+#         ips:
+#           ipBlocks:
+#             - 10.10.0.13/32
+#           ports:
+#             - port: 6380
 
 persistentVolumeClaims: {}
 #   example:

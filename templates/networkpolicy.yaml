@@ -1,0 +1,77 @@
+{{- range $serviceName, $serviceDefinition := .Values.services }}
+  {{- if or ( not ( hasKey $serviceDefinition "enabled" ) ) $serviceDefinition.enabled }}
+    {{- with $serviceDefinition.networkPolicy }}
+      {{- $networkPolicy := . }}
+      {{- $directionEntries := dict }}
+      {{- range $direction := ( list "ingress" "egress" ) }}
+        {{- $ruleEntries := list }}
+        {{- with ( get $networkPolicy $direction ) }}
+          {{- range $ruleName, $rule := . }}
+            {{- $peers := list }}
+            {{- range $targetName := ( default ( list ) $rule.services ) }}
+              {{- if not ( hasKey $.Values.services $targetName ) }}
+                {{- fail (printf "networkPolicy.%s: rule '%s' of service '%s' references the unknown service '%s'" $direction $ruleName $serviceName $targetName) }}
+              {{- end }}{{/* if not hasKey */}}
+              {{- $targetDefinition := default ( dict ) ( get $.Values.services $targetName ) }}
+              {{- if or ( not ( hasKey $targetDefinition "enabled" ) ) $targetDefinition.enabled }}
+                {{- $peers = append $peers ( dict "podSelector" ( dict "matchLabels" ( fromYaml ( include "common.selectorLabels" ( dict "root" $ "service" $targetDefinition "serviceName" $targetName ) ) ) ) ) }}
+              {{- end }}{{/* if target enabled */}}
+            {{- end }}{{/* range $targetName */}}
+            {{- range $cidr := ( default ( list ) $rule.ipBlocks ) }}
+              {{- $peers = append $peers ( dict "ipBlock" ( dict "cidr" $cidr ) ) }}
+            {{- end }}{{/* range $cidr */}}
+            {{- if or $rule.podSelector $rule.namespaceSelector }}
+              {{- $peer := dict }}
+              {{- with $rule.podSelector }}
+                {{- $_ := set $peer "podSelector" . }}
+              {{- end }}{{/* with podSelector */}}
+              {{- with $rule.namespaceSelector }}
+                {{- $_ := set $peer "namespaceSelector" . }}
+              {{- end }}{{/* with namespaceSelector */}}
+              {{- $peers = append $peers $peer }}
+            {{- end }}{{/* if raw selectors */}}
+            {{- if $peers }}
+              {{- $peerKey := "from" }}
+              {{- if eq $direction "egress" }}
+                {{- $peerKey = "to" }}
+              {{- end }}{{/* if egress */}}
+              {{- $ruleEntry := dict $peerKey $peers }}
+              {{- with $rule.ports }}
+                {{- $_ := set $ruleEntry "ports" . }}
+              {{- end }}{{/* with ports */}}
+              {{- $ruleEntries = append $ruleEntries $ruleEntry }}
+            {{- end }}{{/* if peers */}}
+          {{- end }}{{/* range $ruleName */}}
+        {{- end }}{{/* with rules */}}
+        {{- $_ := set $directionEntries $direction $ruleEntries }}
+      {{- end }}{{/* range $direction */}}
+      {{- if or ( get $directionEntries "ingress" ) ( get $directionEntries "egress" ) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" $ "service" $serviceDefinition "serviceName" $serviceName ) }}
+  {{- include "common.metadata" ( dict "root" $ "service" $serviceDefinition "serviceName" $serviceName ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "common.selectorLabels" ( dict "root" $ "service" $serviceDefinition "serviceName" $serviceName ) | nindent 6 }}
+  policyTypes:
+    {{- with ( get $directionEntries "ingress" ) }}
+    - Ingress
+    {{- end }}{{/* with ingress */}}
+    {{- with ( get $directionEntries "egress" ) }}
+    - Egress
+    {{- end }}{{/* with egress */}}
+  {{- with ( get $directionEntries "ingress" ) }}
+  ingress:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}{{/* with ingress */}}
+  {{- with ( get $directionEntries "egress" ) }}
+  egress:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}{{/* with egress */}}
+      {{- end }}{{/* if entries */}}
+    {{- end }}{{/* with networkPolicy */}}
+  {{- end }}{{/* if service enabled */}}
+{{- end }}{{/* range $serviceName */}}

@@ -238,6 +238,25 @@ persistentVolumeClaims:
 services:
   example1:
     fullnameOverride: example-app-example1
+    networkPolicy:
+      egress:
+        ips:
+          ipBlocks:
+            - 10.10.0.13/32
+            - 10.10.3.4/32
+          ports:
+            - port: 6380
+        services:
+          services:
+            - example2
+            - disabled
+          ports:
+            - port: 8080
+              protocol: TCP
+      ingress:
+        from-example3:
+          services:
+            - example3
     pdb:
       enabled: false
     ingress:
@@ -521,6 +540,24 @@ services:
         two-custom-annotations: 'xyz'
 
   example3:
+    networkPolicy:
+      egress:
+        traefik:
+          namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+          ports:
+            - port: 443
+      ingress:
+        ip-source:
+          ipBlocks:
+            - 10.20.30.40/32
+          ports:
+            - port: 80
+              protocol: TCP
     ingress:
       path: /three
     replicaCount: 2
