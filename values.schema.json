@@ -3,6 +3,60 @@
   "type": "object",
   "title": "HELM application configuration",
   "definitions": {
+    "networkPolicyRules": {
+      "type": "object",
+      "description": "The rules by arbitrary rule name, the name being usable to override a single rule from another values file",
+      "propertyNames": { "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$" },
+      "additionalProperties": {
+        "$ref": "#/definitions/networkPolicyRule"
+      }
+    },
+    "networkPolicyRule": {
+      "type": "object",
+      "description": "An allowed traffic rule, the peers are combined with the OR operator",
+      "additionalProperties": false,
+      "properties": {
+        "services": {
+          "type": "array",
+          "description": "Names of the services of this release, rendered as `podSelector` peers matching their selector labels, disabled services are skipped",
+          "items": { "type": "string" }
+        },
+        "ipBlocks": {
+          "type": "array",
+          "description": "`CIDR` blocks, rendered as `ipBlock` peers",
+          "items": { "type": "string" }
+        },
+        "podSelector": {
+          "type": "object",
+          "description": "Raw Kubernetes `podSelector`, passed through unchanged, it matches the pods in the namespace of the policy"
+        },
+        "namespaceSelector": {
+          "type": "object",
+          "description": "Raw Kubernetes `namespaceSelector`, passed through unchanged, defined together with `podSelector` in the same rule it matches the pods of another namespace"
+        },
+        "ports": {
+          "type": "array",
+          "description": "The ports of this rule, when omitted all the ports and protocols of the peers are allowed",
+          "items": {
+            "type": "object",
+            "required": ["port"],
+            "additionalProperties": false,
+            "properties": {
+              "port": {
+                "type": "integer",
+                "description": "The port of the pods targeted by the rule direction, Kubernetes does not support named ports in a `NetworkPolicy` so use the container port"
+              },
+              "protocol": {
+                "type": "string",
+                "enum": ["TCP", "UDP", "SCTP"],
+                "default": "TCP",
+                "description": "The protocol of the port"
+              }
+            }
+          }
+        }
+      }
+    },
     "nameOverride": {
       "type": "string",
       "description": "[helm-common] Override the name (can be in the service or values)"
@@ -1531,6 +1585,19 @@
                   "type": "object",
                   "description": "The endpoint of the Pod monitor"
                 }
+              }
+            }
+          },
+          "networkPolicy": {
+            "type": "object",
+            "description": "The `NetworkPolicy` resource for the pods of this service. Note that a `NetworkPolicy` switches the selected pods to default deny for the declared directions: the platform namespace policy must already allow the generic traffic before defining these rules. A rule whose peers are all disabled services renders nothing, and a direction with no remaining rule is not declared in the policy. One policy is created for the service, holding the ingress and egress rules together, with the name of the service",
+            "additionalProperties": false,
+            "properties": {
+              "ingress": {
+                "$ref": "#/definitions/networkPolicyRules"
+              },
+              "egress": {
+                "$ref": "#/definitions/networkPolicyRules"
               }
             }
           }
