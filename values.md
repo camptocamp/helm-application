@@ -344,8 +344,14 @@
 - <a id="definitions/networkPolicyRule"></a>**`networkPolicyRule`** *(object)*: An allowed traffic rule, the peers are combined with the OR operator. Cannot contain additional properties.
   - <a id="definitions/networkPolicyRule/properties/services"></a>**`services`** *(array)*: Names of the services of this release, rendered as `podSelector` peers matching their selector labels, disabled services are skipped.
     - <a id="definitions/networkPolicyRule/properties/services/items"></a>**Items** *(string)*
-  - <a id="definitions/networkPolicyRule/properties/ipBlocks"></a>**`ipBlocks`** *(array)*: `CIDR` blocks, rendered as `ipBlock` peers.
-    - <a id="definitions/networkPolicyRule/properties/ipBlocks/items"></a>**Items** *(string)*
+  - <a id="definitions/networkPolicyRule/properties/ipBlocks"></a>**`ipBlocks`** *(array)*: `CIDR` blocks, rendered as `ipBlock` peers, each one being a simple `CIDR` string or an object with the `cidr` and the optional `except` lists.
+    - <a id="definitions/networkPolicyRule/properties/ipBlocks/items"></a>**Items**
+      - **One of**
+        - <a id="definitions/networkPolicyRule/properties/ipBlocks/items/oneOf/0"></a>*string*
+        - <a id="definitions/networkPolicyRule/properties/ipBlocks/items/oneOf/1"></a>*object*: Cannot contain additional properties.
+          - <a id="definitions/networkPolicyRule/properties/ipBlocks/items/oneOf/1/properties/cidr"></a>**`cidr`** *(string, required)*: The `CIDR` block.
+          - <a id="definitions/networkPolicyRule/properties/ipBlocks/items/oneOf/1/properties/except"></a>**`except`** *(array)*: The `CIDR` blocks excluded from the `cidr` block.
+            - <a id="definitions/networkPolicyRule/properties/ipBlocks/items/oneOf/1/properties/except/items"></a>**Items** *(string)*
   - <a id="definitions/networkPolicyRule/properties/podSelector"></a>**`podSelector`** *(object)*: Raw Kubernetes `podSelector`, passed through unchanged, it matches the pods in the namespace of the policy.
   - <a id="definitions/networkPolicyRule/properties/namespaceSelector"></a>**`namespaceSelector`** *(object)*: Raw Kubernetes `namespaceSelector`, passed through unchanged, defined together with `podSelector` in the same rule it matches the pods of another namespace.
   - <a id="definitions/networkPolicyRule/properties/ports"></a>**`ports`** *(array)*: The ports of this rule, when omitted all the ports and protocols of the peers are allowed.

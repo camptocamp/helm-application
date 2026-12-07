@@ -17,9 +17,13 @@
                 {{- $peers = append $peers ( dict "podSelector" ( dict "matchLabels" ( fromYaml ( include "common.selectorLabels" ( dict "root" $ "service" $targetDefinition "serviceName" $targetName ) ) ) ) ) }}
               {{- end }}{{/* if target enabled */}}
             {{- end }}{{/* range $targetName */}}
-            {{- range $cidr := ( default ( list ) $rule.ipBlocks ) }}
-              {{- $peers = append $peers ( dict "ipBlock" ( dict "cidr" $cidr ) ) }}
-            {{- end }}{{/* range $cidr */}}
+            {{- range $ipBlock := ( default ( list ) $rule.ipBlocks ) }}
+              {{- if kindIs "string" $ipBlock }}
+                {{- $peers = append $peers ( dict "ipBlock" ( dict "cidr" $ipBlock ) ) }}
+              {{- else }}
+                {{- $peers = append $peers ( dict "ipBlock" $ipBlock ) }}
+              {{- end }}
+            {{- end }}{{/* range $ipBlock */}}
             {{- if or $rule.podSelector $rule.namespaceSelector }}
               {{- $peer := dict }}
               {{- with $rule.podSelector }}

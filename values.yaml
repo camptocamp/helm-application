@@ -97,6 +97,13 @@ services: {}
 #             - 10.10.0.13/32
 #           ports:
 #             - port: 6380
+#         internet:
+#           ipBlocks:
+#             - cidr: 0.0.0.0/0
+#               except:
+#                 - 10.0.0.0/8
+#           ports:
+#             - port: 443
 
 persistentVolumeClaims: {}
 #   example:

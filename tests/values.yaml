@@ -246,6 +246,13 @@ services:
             - 10.10.3.4/32
           ports:
             - port: 6380
+        networks:
+          ipBlocks:
+            - cidr: 0.0.0.0/0
+              except:
+                - 10.0.0.0/8
+                - 169.254.0.0/16
+            - 172.16.0.0/12
         services:
           services:
             - example2
