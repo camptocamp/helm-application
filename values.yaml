@@ -95,6 +95,7 @@ roles: {}
 #     rules:
 #       - apiGroups: ['']
 #         resources: ['pods']
+#         # resourceNames: ['my-pod']
 #         verbs: ['get', 'list']
 
 # Namespace-scoped role bindings, the key is used as the name.

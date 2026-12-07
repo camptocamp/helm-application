@@ -16,6 +16,18 @@ rules:
     {{- range .resources }}
       - {{ . | quote }}
     {{- end }}
+    {{- if hasKey . "resourceNames" }}
+    resourceNames:
+    {{- range .resourceNames }}
+      - {{ . | quote }}
+    {{- end }}
+    {{- end }}
+    {{- if hasKey . "nonResourceURLs" }}
+    nonResourceURLs:
+    {{- range .nonResourceURLs }}
+      - {{ . | quote }}
+    {{- end }}
+    {{- end }}
     verbs:
     {{- range .verbs }}
       - {{ . | quote }}

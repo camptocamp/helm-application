@@ -410,6 +410,8 @@ rules:
       - ""
     resources:
       - "configmaps"
+    resourceNames:
+      - "app-config"
     verbs:
       - "create"
       - "get"
@@ -418,6 +420,13 @@ rules:
       - ""
     resources:
       - "secrets"
+    verbs:
+      - "get"
+  - apiGroups:
+    resources:
+    nonResourceURLs:
+      - "/healthz"
+      - "/version"
     verbs:
       - "get"
 
@@ -461,6 +470,8 @@ rules:
       - ""
     resources:
       - "configmaps"
+    resourceNames:
+      - "my-config"
     verbs:
       - "get"
       - "list"

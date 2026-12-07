@@ -28,10 +28,13 @@ clusterRole:
       verbs: ['get', 'list']
     - apiGroups: ['']
       resources: ['configmaps']
+      resourceNames: ['app-config']
       verbs: ['create', 'get', 'delete']
     - apiGroups: ['']
       resources: ['secrets']
       verbs: ['get']
+    - verbs: ['get']
+      nonResourceURLs: ['/healthz', '/version']
 
 clusterRoleBinding:
   enabled: true
@@ -44,6 +47,7 @@ roles:
     rules:
       - apiGroups: ['']
         resources: ['configmaps']
+        resourceNames: ['my-config']
         verbs: ['get', 'list']
   other:
     rules:

@@ -21,6 +21,12 @@ rules:
     {{- range .resources }}
       - {{ . | quote }}
     {{- end }}
+    {{- if hasKey . "resourceNames" }}
+    resourceNames:
+    {{- range .resourceNames }}
+      - {{ . | quote }}
+    {{- end }}
+    {{- end }}
     verbs:
     {{- range .verbs }}
       - {{ . | quote }}
