@@ -18,11 +18,7 @@
               {{- end }}{{/* if target enabled */}}
             {{- end }}{{/* range $targetName */}}
             {{- range $ipBlock := ( default ( list ) $rule.ipBlocks ) }}
-              {{- if kindIs "string" $ipBlock }}
-                {{- $peers = append $peers ( dict "ipBlock" ( dict "cidr" $ipBlock ) ) }}
-              {{- else }}
-                {{- $peers = append $peers ( dict "ipBlock" $ipBlock ) }}
-              {{- end }}
+              {{- $peers = append $peers ( dict "ipBlock" $ipBlock ) }}
             {{- end }}{{/* range $ipBlock */}}
             {{- if or $rule.podSelector $rule.namespaceSelector }}
               {{- $peer := dict }}

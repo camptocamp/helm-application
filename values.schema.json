@@ -23,27 +23,22 @@
         },
         "ipBlocks": {
           "type": "array",
-          "description": "`CIDR` blocks, rendered as `ipBlock` peers, each one being a simple `CIDR` string or an object with the `cidr` and the optional `except` lists",
+          "description": "The `CIDR` blocks, rendered as `ipBlock` peers",
           "items": {
-            "oneOf": [
-              { "type": "string" },
-              {
-                "type": "object",
-                "required": ["cidr"],
-                "additionalProperties": false,
-                "properties": {
-                  "cidr": {
-                    "type": "string",
-                    "description": "The `CIDR` block"
-                  },
-                  "except": {
-                    "type": "array",
-                    "description": "The `CIDR` blocks excluded from the `cidr` block",
-                    "items": { "type": "string" }
-                  }
-                }
+            "type": "object",
+            "required": ["cidr"],
+            "additionalProperties": false,
+            "properties": {
+              "cidr": {
+                "type": "string",
+                "description": "The `CIDR` block"
+              },
+              "except": {
+                "type": "array",
+                "description": "The `CIDR` blocks excluded from the `cidr` block",
+                "items": { "type": "string" }
               }
-            ]
+            }
           }
         },
         "podSelector": {

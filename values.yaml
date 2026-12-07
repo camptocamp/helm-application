@@ -94,7 +94,7 @@ services: {}
 #             - port: 8080
 #         ips:
 #           ipBlocks:
-#             - 10.10.0.13/32
+#             - cidr: 10.10.0.13/32
 #           ports:
 #             - port: 6380
 #         internet:

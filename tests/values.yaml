@@ -242,8 +242,8 @@ services:
       egress:
         ips:
           ipBlocks:
-            - 10.10.0.13/32
-            - 10.10.3.4/32
+            - cidr: 10.10.0.13/32
+            - cidr: 10.10.3.4/32
           ports:
             - port: 6380
         networks:
@@ -252,7 +252,7 @@ services:
               except:
                 - 10.0.0.0/8
                 - 169.254.0.0/16
-            - 172.16.0.0/12
+            - cidr: 172.16.0.0/12
         services:
           services:
             - example2
@@ -561,7 +561,7 @@ services:
       ingress:
         ip-source:
           ipBlocks:
-            - 10.20.30.40/32
+            - cidr: 10.20.30.40/32
           ports:
             - port: 80
               protocol: TCP
