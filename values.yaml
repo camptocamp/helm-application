@@ -74,6 +74,8 @@ services: {}
 #
 #     tolerations: []
 #
+#     priorityClassName: ''
+#
 #     networkPolicy:
 #       # ingress / egress rules for the pods of this service, the key is an
 #       # arbitrary rule name (usable to override a single rule from another
