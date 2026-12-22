@@ -720,6 +720,7 @@ services:
     progressDeadlineSeconds: 600
     minReadySeconds: 10
     paused: false
+    priorityClassName: high-priority
     containers:
       main:
         image:
@@ -755,6 +756,7 @@ services:
       type: RollingUpdate
       rollingUpdate:
         partition: 0
+    priorityClassName: high-priority
     containers:
       main:
         image:
@@ -812,6 +814,7 @@ services:
           onPodConditions:
             - type: DisruptionTarget # indicates Pod disruption
     suspend: false
+    priorityClassName: high-priority
     containers:
       main:
         image:
@@ -849,6 +852,7 @@ services:
             - type: DisruptionTarget # indicates Pod disruption
               status: 'True'
     suspend: true
+    priorityClassName: high-priority
     containers:
       main:
         image:

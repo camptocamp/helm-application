@@ -290,6 +290,10 @@
       "type": "object",
       "description": "Pod: Node selector"
     },
+    "priorityClassName": {
+      "type": "string",
+      "description": "Pod: Priority class name, passed through unchanged to Kubernetes. A service value overrides the root one, which overrides the global one. See: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+    },
     "image": {
       "type": "object",
       "description": "Container: Image configuration",
@@ -469,6 +473,9 @@
         },
         "topologySpreadConstraints": {
           "$ref": "#/definitions/topologySpreadConstraints"
+        },
+        "priorityClassName": {
+          "$ref": "#/definitions/priorityClassName"
         }
       }
     },
@@ -701,6 +708,9 @@
     },
     "topologySpreadConstraints": {
       "$ref": "#/definitions/topologySpreadConstraints"
+    },
+    "priorityClassName": {
+      "$ref": "#/definitions/priorityClassName"
     },
     "image": {
       "type": "object",
@@ -1146,6 +1156,9 @@
           },
           "topologySpreadConstraints": {
             "$ref": "#/definitions/topologySpreadConstraints"
+          },
+          "priorityClassName": {
+            "$ref": "#/definitions/priorityClassName"
           },
           "replicaCount": {
             "type": "integer",

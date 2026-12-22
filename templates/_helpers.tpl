@@ -166,6 +166,11 @@ topologySpreadConstraints:
 {{ toYaml $combinedTopology | indent 2 }}
 {{- end }}
 
+{{- /* The precedence order for priorityClassName is: service-specific > root-level > global-level. */}}
+{{- with coalesce .service.priorityClassName .root.Values.priorityClassName .root.Values.global.priorityClassName }}
+priorityClassName: {{ . | quote }}
+{{- end }}
+
 {{- with .service.hostAliases }}
 hostAliases: {{ toYaml . | nindent 2 }}
 {{- end }}

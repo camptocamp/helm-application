@@ -839,6 +839,7 @@ spec:
           maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: ScheduleAnyway
+      priorityClassName: "high-priority"
       containers:
         - name: main
           securityContext:
@@ -1983,6 +1984,7 @@ spec:
           maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: ScheduleAnyway
+      priorityClassName: "high-priority"
       hostAliases:
         - hostnames:
           - alias.example.com
@@ -2141,6 +2143,7 @@ spec:
           maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: ScheduleAnyway
+      priorityClassName: "high-priority"
       restartPolicy: Never
       containers:
         - name: main
@@ -2294,6 +2297,7 @@ spec:
               maxSkew: 1
               topologyKey: kubernetes.io/hostname
               whenUnsatisfiable: ScheduleAnyway
+          priorityClassName: "high-priority"
           restartPolicy: Never
           containers:
             - name: main
